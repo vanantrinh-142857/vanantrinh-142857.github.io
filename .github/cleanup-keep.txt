@@ -1,1 +1,4 @@
 # File/thư mục KHÔNG BAO GIỜ bị tự động xóa (mỗi dòng một mẫu, ví dụ: ban-nhap-*.html, tai-lieu/*)
+
+# Hộp thư bài mới do AI tạo (workflow tự xử lý, file lỗi được giữ lại để sửa)
+bai-moi/*

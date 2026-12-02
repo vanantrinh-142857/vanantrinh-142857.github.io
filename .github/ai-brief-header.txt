@@ -1,0 +1,13 @@
+ANLAB-BRIEF | cập nhật {date} | tự sinh mỗi lần push; bản mới nhất: https://anlabstudio.org/ai-brief.txt
+SITE: anlabstudio.org (AnLAB, song ngữ VI/EN). URL bài: https://anlabstudio.org/<id>.html
+NHIỆM VỤ: người dùng đưa 1 bài viết + file này -> bạn tạo DUY NHẤT file `bai-moi/<id>.html`. id = <mục>-<slug không dấu, chữ thường, gạch ngang>, tiền tố là id mục bài (blog | kien-thuc | huong-dan), vd kien-thuc-bu-long-du-ung-luc. Không tạo file nào khác: workflow GitHub tự tạo trang HTML, cập nhật content.js, trang mục, sitemap và chính file này.
+MẪU (đúng từng ký tự):
+<!--anlab {"folder":"kien-thuc","sub":"qc","date":"YYYY-MM-DD","vi":"Tiêu đề VI","en":"Title EN","subVi":"","subEn":"","sumVi":"Tóm tắt 1–2 câu","sumEn":"Summary"}-->
+<!--vi-->
+<p>…</p><h2>…</h2><ul><li>…</li></ul>
+<!--en-->
+<p>…</p>
+QUY TẮC: folder/sub lấy từ MỤC bài bên dưới · date = ngày đăng · bài chỉ có VI thì tự dịch EN đầy đủ · body chỉ dùng p h2 h3 ul ol li strong em a table(thead tbody tr th td) và <div class="quote-card">“…”<cite>— Tác giả</cite></div>; cấm script iframe style form on*= · link nội bộ <a href="<id>.html">, chèn 2–4 link tới bài liên quan trong DANH SÁCH, không viết trùng chủ đề bài đã có · ảnh trong bài: <figure class="post-hero"><img src="<id>-img1.webp" alt="" width="1600" height="900"/></figure>
+ẢNH (người dùng cung cấp, đặt cạnh file trong bai-moi/): <id>.webp = bìa, bắt buộc (.jpg/.png cũng được, tự đổi sang webp) · <id>-en.webp = bìa EN, tuỳ chọn · <id>-img1.webp, -img2… = ảnh trong bài
+SỬA BÀI CŨ: tạo lại file cùng id (ghi đè).
+SAU KHI TẠO: dặn người dùng chép file + ảnh vào thư mục bai-moi/ của repo, Commit + Push, rồi xem tab Actions xanh. App/công cụ (không phải bài viết) làm bằng Blog Editor, không dùng cách này.

@@ -30,6 +30,16 @@ jobs:
         with:
           fetch-depth: 0   # cần lịch sử git để biết file nào mới upload
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cài Pillow (đổi ảnh jpg/png sang webp)
+        run: pip install -q pillow
+
+      - name: Tạo trang từ bài AI (thư mục bai-moi/)
+        run: python3 -I .github/scripts/site_tools.py register
+
       - name: Sắp xếp bài trong các trang mục (mới trên, cũ dưới)
         run: python3 -I .github/scripts/site_tools.py sync
 

@@ -77,7 +77,7 @@ def render_page(page_html, folder, all_items):
 
     runs = []
     for m in BLOCK_RE.finditer(s):
-        if runs and runs[-1][-1].end() == m.start():
+        if runs and not s[runs[-1][-1].end():m.start()].strip():
             runs[-1].append(m)
         else:
             runs.append([m])
@@ -101,12 +101,171 @@ def cmd_sync(_):
             open(p, 'w', encoding='utf-8', newline='').write(new)
             changed.append(f['id'] + '.html')
     print('sync: đã sắp xếp lại ->', ', '.join(changed) if changed else '(không có gì thay đổi)')
+    write_brief(D)
+
+
+def write_brief(D):
+    """ai-brief.txt: bản tóm tắt ngắn cho AI khác, tự sinh từ content.js (không ghi ngày giờ -> không sinh commit thừa)."""
+    items = newest_first(D['items'])
+    head = open(os.path.join(ROOT, '.github', 'ai-brief-header.txt'), encoding='utf-8').read()
+    head = head.replace('{date}', max(i['date'] for i in items))
+    posts = ' | '.join('%s(%s)' % (f['id'], ','.join(s['id'] for s in f['subs']))
+                       for f in D['folders'] if f['kind'] == 'posts')
+    apps = ','.join(f['id'] for f in D['folders'] if f['kind'] == 'apps')
+    rows = []
+    for i in items:
+        loc = i['folder'] + ('/' + i['sub'] if i.get('sub') else '')
+        rows.append('%s|%s|%s|%s' % (i['date'], loc, re.sub(r'\.html$', '', i['href']), i['vi']))
+    out = '%sMỤC bài: %s\nMỤC app: %s\nDANH SÁCH (ngày|mục/con|id|tiêu đề VI), mới nhất trên:\n%s\n' % (head, posts, apps, '\n'.join(rows))
+    p = os.path.join(ROOT, 'ai-brief.txt')
+    old = open(p, encoding='utf-8').read() if os.path.isfile(p) else None
+    if old != out:
+        open(p, 'w', encoding='utf-8', newline='').write(out)
+        print('brief: đã cập nhật ai-brief.txt (%d mục)' % len(items))
+
+
+# ------------------------------------------------------------------ register (bài nguồn do AI viết -> trang hoàn chỉnh)
+INBOX = 'bai-moi'
+IMG_EXT = ('.webp', '.jpg', '.jpeg', '.png')
+BAD_HTML = re.compile(r'<\s*(script|iframe|object|embed|form|style|link|meta|base)\b|\son\w+\s*=|javascript:', re.I)
+MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def _find_image(stem):
+    for ext in IMG_EXT:
+        p = os.path.join(ROOT, INBOX, stem + ext)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
+def _install_image(stem):
+    """Đưa ảnh từ bai-moi/ ra thư mục gốc dưới dạng <stem>.webp (jpg/png tự đổi sang webp). Trả về True nếu có ảnh."""
+    src = _find_image(stem)
+    if not src:
+        return False
+    dst = os.path.join(ROOT, stem + '.webp')
+    if src.endswith('.webp'):
+        os.replace(src, dst)
+        return True
+    from PIL import Image
+    im = Image.open(src).convert('RGB')
+    if im.width > 1600:
+        im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+    im.save(dst, 'WEBP', quality=82, method=6)
+    os.remove(src)
+    return True
+
+
+def _build_page(meta, body_vi, body_en, folder, sub, has_en_cover):
+    tpl = open(os.path.join(ROOT, '.github', 'template-bai.html'), encoding='utf-8').read()
+    y, m, d = meta['date'].split('-')
+    vi, en, subvi, suben = meta['vi'], meta['en'], meta.get('subVi', ''), meta.get('subEn', '')
+    id_ = meta['id']
+    crumbs = ('<a href="%s.html" data-en="%s">%s</a><span>/</span><a href="index.html#/%s/%s" data-en="%s">%s</a>'
+              % (folder['id'], esc(folder['en']), esc(folder['vi']), folder['id'], sub['id'], esc(sub['en']), esc(sub['vi'])))
+    hero = ('<figure class="post-hero"><img src="%s.webp"%s alt="%s" data-en-alt="%s" width="1600" height="900"/></figure>'
+            % (id_, (' data-en-src="%s-en.webp"' % id_) if has_en_cover else '', esc(vi), esc(en)))
+    vals = {
+        'id': id_, 'vi': esc(vi), 'en': esc(en), 'sumVi': esc(meta['sumVi']),
+        'subline': ('<p class="post-sub" data-en="%s">%s</p>' % (esc(suben), esc(subvi))) if subvi else '',
+        'dateVi': '%s/%s/%s' % (d, m, y), 'dateEn': '%s %d, %s' % (MONTHS[int(m) - 1], int(d), y),
+        'crumbs': crumbs, 'topline': esc(folder['vi'].upper()), 'hero': hero,
+        'bodyVi': body_vi, 'bodyEn': body_en,
+    }
+    return re.sub(r'\{\{(\w+)\}\}', lambda mo: vals[mo.group(1)], tpl)
+
+
+def _register_one(path, D, sm):
+    name = os.path.basename(path)
+    raw = open(path, encoding='utf-8').read()
+    m = re.match(r'\s*<!--\s*anlab\s*(\{.*?\})\s*-->\s*<!--\s*vi\s*-->(.*?)<!--\s*en\s*-->(.*)$', raw, re.S)
+    if not m:
+        return 'thiếu khung <!--anlab {...}--> <!--vi--> ... <!--en--> ...'
+    try:
+        meta = json.loads(m.group(1))
+    except ValueError as e:
+        return 'JSON lỗi: %s' % e
+    body_vi, body_en = m.group(2).strip(), m.group(3).strip()
+    id_ = os.path.splitext(name)[0]
+    meta['id'] = id_
+    folder = next((f for f in D['folders'] if f['id'] == meta.get('folder')), None)
+    if not folder or folder['kind'] != 'posts':
+        return 'folder phải là một mục bài viết (blog / kien-thuc / huong-dan)'
+    sub = next((x for x in folder['subs'] if x['id'] == meta.get('sub')), None)
+    if not sub:
+        return 'sub không có trong mục %s: %s' % (folder['id'], ', '.join(x['id'] for x in folder['subs']))
+    if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', id_) or not id_.startswith(folder['id'] + '-'):
+        return 'tên file phải là %s-<slug không dấu>.html' % folder['id']
+    if not re.match(r'^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$', str(meta.get('date', ''))):
+        return 'date phải dạng YYYY-MM-DD'
+    for k in ('vi', 'en', 'sumVi', 'sumEn'):
+        if not str(meta.get(k, '')).strip():
+            return 'thiếu trường "%s"' % k
+    if not body_vi or not body_en:
+        return 'thiếu nội dung VI hoặc EN'
+    if BAD_HTML.search(body_vi + body_en):
+        return 'nội dung có thẻ/thuộc tính không cho phép (script, iframe, on*=, javascript:, style, form...)'
+    if not _find_image(id_) and not os.path.isfile(os.path.join(ROOT, id_ + '.webp')):
+        return 'thiếu ảnh bìa: đặt %s.webp (hoặc .jpg/.png) vào %s/' % (id_, INBOX)
+    # --- ảnh
+    _install_image(id_)
+    has_en = _install_image(id_ + '-en') or os.path.isfile(os.path.join(ROOT, id_ + '-en.webp'))
+    for stem in {os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, INBOX))}:
+        if re.match(re.escape(id_) + r'-img\d+$', stem):
+            _install_image(stem)
+    missing = [s for s in re.findall(r'src="([^"]+)"', body_vi + body_en)
+               if not re.match(r'https?:|data:', s) and not os.path.isfile(os.path.join(ROOT, s))]
+    # --- trang
+    open(os.path.join(ROOT, id_ + '.html'), 'w', encoding='utf-8', newline='').write(
+        _build_page(meta, body_vi, body_en, folder, sub, has_en))
+    item = {'type': 'post', 'folder': folder['id'], 'sub': sub['id'], 'href': id_ + '.html',
+            'vi': meta['vi'], 'en': meta['en'], 'sumVi': meta['sumVi'], 'sumEn': meta['sumEn'],
+            'date': meta['date'], 'img': id_ + '.webp', 'imgEn': (id_ + '-en.webp') if has_en else ''}
+    for i, old in enumerate(D['items']):
+        if old['href'] == item['href']:
+            D['items'][i] = item
+            action = 'cập nhật'
+            break
+    else:
+        D['items'].append(item)
+        action = 'thêm mới'
+    loc = 'https://anlabstudio.org/%s.html' % id_
+    if loc not in sm['text']:
+        sm['text'] = sm['text'].replace('</urlset>', '  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n</urlset>' % (loc, meta['date']), 1)
+    os.remove(path)
+    return ('OK (%s)' % action) + (' — ẢNH CHƯA CÓ: ' + ', '.join(missing) if missing else '')
+
+
+def cmd_register(_):
+    d = os.path.join(ROOT, INBOX)
+    if not os.path.isdir(d):
+        print('register: không có thư mục %s/' % INBOX)
+        return
+    files = sorted(f for f in os.listdir(d) if f.endswith('.html'))
+    if not files:
+        print('register: %s/ trống' % INBOX)
+        return
+    cpath = os.path.join(ROOT, 'content.js')
+    ctext = open(cpath, encoding='utf-8').read()
+    D = load_data()
+    spath = os.path.join(ROOT, 'sitemap.xml')
+    sm = {'text': open(spath, encoding='utf-8').read()}
+    done = 0
+    for f in files:
+        err = _register_one(os.path.join(d, f), D, sm)
+        print('register: %s -> %s' % (f, err))
+        done += err.startswith('OK')
+    if done:
+        m = re.search(r'window\.ANLAB_DATA\s*=\s*(\{.*\})\s*;?\s*$', ctext, re.S)
+        open(cpath, 'w', encoding='utf-8').write(ctext[:m.start(1)] + json.dumps(D, ensure_ascii=False) + ctext[m.end(1):])
+        open(spath, 'w', encoding='utf-8', newline='').write(sm['text'])
 
 
 # ------------------------------------------------------------------ clean
 DELETABLE = {'.html', '.webp', '.jpg', '.jpeg', '.png', '.gif', '.svg', '.txt'}
 TEXT = {'.html', '.css', '.js', '.xml', '.txt', '.json'}
-ALWAYS_KEEP = {'CNAME', 'ads.txt', 'robots.txt', 'sitemap.xml', 'index.html', '404.html'}
+ALWAYS_KEEP = {'CNAME', 'ai-brief.txt', 'ads.txt', 'robots.txt', 'sitemap.xml', 'index.html', '404.html'}
 TOKEN = re.compile(r'[A-Za-z0-9_\-./]+\.(?:html|webp|jpe?g|png|gif|svg|js|css|json|pdf|apk|aab|zip|ico|txt|xml|woff2?|mp3|mp4)\b', re.I)
 OWN_DOMAIN = re.compile(r'https?://(?:www\.)?anlabstudio\.org/', re.I)
 
@@ -203,6 +362,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('sync').set_defaults(fn=cmd_sync)
+    sp.add_parser('register').set_defaults(fn=cmd_register)
     c = sp.add_parser('clean')
     c.add_argument('--dry-run', action='store_true')
     c.add_argument('--force', action='store_true')
