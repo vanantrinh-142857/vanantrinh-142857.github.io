@@ -123,6 +123,7 @@
         if (f.kind === 'posts') {
           sb.appendChild(h('a', { href: link(f.id), 'class': (isAct && !actS && main) ? 'on' : '' }, [t('all'), h('i', null, [String(list.length)])]));
           (f.subs || []).forEach(function (x) {
+            if (!items(f.id, x.id).length && !(isAct && actS === x.id)) return;   // mục con chưa có bài thì ẩn
             sb.appendChild(h('a', { href: link(f.id + '/' + x.id), 'class': (isAct && actS === x.id) ? 'on' : '' }, [tx(x), h('i', null, [String(items(f.id, x.id).length)])]));
           });
         } else if (!list.length) {
@@ -201,7 +202,7 @@
   function chips(f, actS) {
     var c = h('div', { 'class': 'nx-chips' });
     c.appendChild(h('a', { href: link(f.id), 'class': actS ? '' : 'on' }, [t('allChip')]));
-    (f.subs || []).forEach(function (s) { c.appendChild(h('a', { href: link(f.id + '/' + s.id), 'class': actS === s.id ? 'on' : '' }, [tx(s)])); });
+    (f.subs || []).forEach(function (s) { if (!items(f.id, s.id).length && actS !== s.id) return; c.appendChild(h('a', { href: link(f.id + '/' + s.id), 'class': actS === s.id ? 'on' : '' }, [tx(s)])); });
     return c;
   }
 
