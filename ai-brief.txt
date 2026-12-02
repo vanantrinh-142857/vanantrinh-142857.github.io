@@ -1,0 +1,39 @@
+ANLAB-BRIEF | cập nhật 2026-11-27 | tự sinh mỗi lần push; bản mới nhất: https://anlabstudio.org/ai-brief.txt
+SITE: anlabstudio.org (AnLAB, song ngữ VI/EN). URL bài: https://anlabstudio.org/<id>.html
+NHIỆM VỤ: người dùng đưa 1 bài viết + file này -> bạn tạo DUY NHẤT file `bai-moi/<id>.html`. id = <mục>-<slug không dấu, chữ thường, gạch ngang>, tiền tố là id mục bài (blog | kien-thuc | huong-dan), vd kien-thuc-bu-long-du-ung-luc. Không tạo file nào khác: workflow GitHub tự tạo trang HTML, cập nhật content.js, trang mục, sitemap và chính file này.
+MẪU (đúng từng ký tự):
+<!--anlab {"folder":"kien-thuc","sub":"qc","date":"YYYY-MM-DD","vi":"Tiêu đề VI","en":"Title EN","subVi":"","subEn":"","sumVi":"Tóm tắt 1–2 câu","sumEn":"Summary"}-->
+<!--vi-->
+<p>…</p><h2>…</h2><ul><li>…</li></ul>
+<!--en-->
+<p>…</p>
+QUY TẮC: folder/sub lấy từ MỤC bài bên dưới · date = ngày đăng · bài chỉ có VI thì tự dịch EN đầy đủ · body chỉ dùng p h2 h3 ul ol li strong em a table(thead tbody tr th td) và <div class="quote-card">“…”<cite>— Tác giả</cite></div>; cấm script iframe style form on*= · link nội bộ <a href="<id>.html">, chèn 2–4 link tới bài liên quan trong DANH SÁCH, không viết trùng chủ đề bài đã có · ảnh trong bài: <figure class="post-hero"><img src="<id>-img1.webp" alt="" width="1600" height="900"/></figure>
+ẢNH (người dùng cung cấp, đặt cạnh file trong bai-moi/): <id>.webp = bìa, bắt buộc (.jpg/.png cũng được, tự đổi sang webp) · <id>-en.webp = bìa EN, tuỳ chọn · <id>-img1.webp, -img2… = ảnh trong bài
+SỬA BÀI CŨ: tạo lại file cùng id (ghi đè).
+SAU KHI TẠO: dặn người dùng chép file + ảnh vào thư mục bai-moi/ của repo, Commit + Push, rồi xem tab Actions xanh. App/công cụ (không phải bài viết) làm bằng Blog Editor, không dùng cách này.
+MỤC bài: blog(suy-ngam,quan-ly-san-xuat,lich-su-van-hoa) | kien-thuc(qc,tho-rap,tho-han,ndt,tieu-chuan) | huong-dan(easypdf)
+MỤC app: cong-cu,hoc-tap,tro-choi,mo-phong
+DANH SÁCH (ngày|mục/con|id|tiêu đề VI), mới nhất trên:
+2026-11-27|kien-thuc/tieu-chuan|kien-thuc-nen-tang-vat-lieu-thep-ket-cau|Đọc mác thép như đọc hợp đồng: nền tảng vật liệu mà QC kết cấu thép phải nắm
+2026-11-27|kien-thuc/tieu-chuan|kien-thuc-quy-trinh-che-tao-thep-ket-cau|Thép được làm ra thế nào: từ quặng đến tấm thép và những gì QC phải kiểm ở từng công đoạn
+2026-11-27|kien-thuc/tieu-chuan|kien-thuc-cau-truc-thep-gian-do-pha-va-chuyen-pha|Bên trong thép: giản đồ pha, CCT và t8/5 giải thích vì sao vùng cạnh mối hàn trở nên cứng và giòn
+2026-11-27|kien-thuc/tieu-chuan|kien-thuc-ky-hieu-thep-theo-tieu-chuan-en-astm-gb-jis|Đọc đúng ký hiệu thép EN, ASTM (kèm A709), GB và JIS: bốn hệ tiêu chuẩn, bốn cách đặt tên
+2026-11-27|kien-thuc/qc|kien-thuc-bu-long-ket-cau-du-ung-luc|Bu lông dự ứng lực: đọc cấp bền, cấp k, chọn cách siết và nghiệm thu cho đúng
+2026-11-27|kien-thuc/qc|kien-thuc-dung-sai-thep-tam-thep-hinh-en-10029|Đặt “tấm thép 100 mm” mà nhận về 98,9 mm vẫn hợp lệ: đọc dung sai EN 10029, EN 10034 và ghi PO cho đúng
+2026-11-25|hoc-tap|bang-tuan-hoan-tuong-tac|Bảng Tuần Hoàn Tương Tác – Học hóa học trực quan
+2026-11-24|hoc-tap|vat-ly-thpt|Vật Lý THPT – Ôn thi tốt nghiệp với mô phỏng 3D
+2026-11-22|tro-choi|tetra-pulse/|TETRA PULSE – Lõi Năng Lượng – Game xếp gạch Roguelite
+2026-11-21|kien-thuc/tho-han|kien-thuc-co-che-nut-nguoi-hydro-ung-suat-va-to-chuc-giron|Cơ chế nứt nguội trong mối hàn thép dày: hydro, ứng suất và tổ chức giòn
+2026-11-21|kien-thuc/tho-han|kien-thuc-kiem-soat-nhiet-chong-nut-nguoi-thep-day-80-120mm|Kiểm soát nhiệt chống nứt nguội cho thép dày 80–120 mm: vật liệu hàn, vát mép, gia nhiệt, bảo ôn, postheat và UT
+2026-11-14|kien-thuc/qc|kien-thuc-qc-lap-rap-uu-tien-quy-trinh-va-kiem-tra-tai-xuong|Công việc của QC lắp ráp: thứ tự ưu tiên, quy trình 5 bước và kiểm tại xưởng
+2026-11-14|kien-thuc/qc|kien-thuc-goc-chieu-thu-nhat-va-goc-chieu-thu-ba|Góc chiếu thứ nhất và góc chiếu thứ ba: đọc đúng cách trình bày bản vẽ
+2026-11-14|kien-thuc/qc|kien-thuc-doc-ban-ve-che-tao-quy-tac-ban-tay-va-do-kich-thuoc|Đọc bản vẽ chế tạo, quy tắc bàn tay và nguyên tắc đo kích thước
+2026-11-14|kien-thuc/qc|kien-thuc-xac-dinh-phuong-chieu-cau-kien-cac-vi-du-thuc-te|Xác định phương chiều cấu kiện: các ví dụ thực tế và bài tập cho QC
+2026-11-13|huong-dan/easypdf|huong-dan-easypdf-windows|EasyPDF cho Windows — Hướng dẫn sử dụng
+2026-11-12|blog/quan-ly-san-xuat|blog-rua-va-tho-bon-cuoc-dua-bon-bai-hoc-ve-quan-ly-san-xuat|RÙA VÀ THỎ – BỐN CUỘC ĐUA, BỐN BÀI HỌC VỀ QUẢN LÝ SẢN XUẤT
+2026-11-11|blog/suy-ngam|blog-the-sigh-of-a-patriot|THUẬT HOÀI
+2026-11-11|blog/suy-ngam|blog-chi-thuong-dam-binh|Chỉ Thượng Đàm Binh
+2026-10-30|cong-cu|easypdf|EasyPDF – Đọc & chỉnh sửa PDF, Office, ảnh, IFC 3D
+2026-10-25|hoc-tap|toan-4-phieu-luu|Toán 4 Phiêu Lưu – Game học toán lớp 4
+2026-10-21|hoc-tap|on-ly-thuyet-lai-xe-trang|Ôn Lý Thuyết Lái Xe – Bộ 600 câu hỏi mới nhất
+2026-10-21|hoc-tap|hoc-go-10-ngon|Học gõ chữ bàn phím máy tính 10 ngón vui nhộn
