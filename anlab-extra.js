@@ -171,7 +171,7 @@
 (function () {
   'use strict';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.PDF.easypdf';
-  var WIN = 'https://drive.usercontent.google.com/download?id=1fyOnnAlnQw_QcBPLG0otXxW5QUWg5w__&export=download&confirm=t';
+  var WIN = 'https://drive.usercontent.google.com/download?id=1RWHX2U0HuGuwFeeGPGYH42Rle3wlvsJd&export=download&confirm=t';
   if (/easypdf\.html$/.test(location.pathname)) return;           /* trang EasyPDF đã có khung tải riêng */
   function el(tag, cls, text, en) {
     var e = document.createElement(tag); if (cls) e.className = cls;
