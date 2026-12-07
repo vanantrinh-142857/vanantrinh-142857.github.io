@@ -1,0 +1,36 @@
+name: Thêm Google Analytics (chạy một lần)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ga_id:
+        description: 'Measurement ID, ví dụ G-NSPLFKW6ND'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  them-ga:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Chèn mã vào các trang
+        env:
+          GA_ID: ${{ inputs.ga_id }}
+        run: python them-google-analytics.py "$GA_ID"
+
+      - name: Commit và push
+        run: |
+          rm -f them-google-analytics.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Thêm Google Analytics"
+          git push
