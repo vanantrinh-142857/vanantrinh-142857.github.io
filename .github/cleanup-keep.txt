@@ -2,3 +2,4 @@
 
 # Hộp thư bài mới do AI tạo (workflow tự xử lý, file lỗi được giữ lại để sửa)
 bai-moi/*
+anlab-analytics.js
