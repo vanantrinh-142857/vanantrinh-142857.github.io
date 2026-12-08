@@ -15,6 +15,7 @@ MỤC bài: blog(suy-ngam,quan-ly-san-xuat,lich-su-van-hoa) | kien-thuc(qc,tho-r
 MỤC app: cong-cu,hoc-tap,tro-choi,mo-phong
 DANH SÁCH (ngày|mục/con|id|tiêu đề VI), mới nhất trên:
 2026-12-08|kien-thuc/qc|kien-thuc-giam-sat-san-xuat-thien-thoi-dia-loi-nhan-hoa|Giám sát sản xuất kết cấu thép – Hiểu địa hình, nắm nguồn lực, làm chủ tiến độ
+2026-12-08|blog/suy-ngam|blog-su-bat-cong-cua-phat-trien|Sự bất công của phát triển
 2026-12-07|blog/suy-ngam|blog-su-hoan-hao-la-ke-thu-cua-nhung-dieu-tot-dep|Sự hoàn hảo là kẻ thù của những điều tốt đẹp
 2026-12-02|blog/suy-ngam|blog-tu-ma-y-pham-nhan-tu-tien-va-bai-hoc-ve-su-tich-luy|TƯ MÃ Ý, PHÀM NHÂN TU TIÊN VÀ BÀI HỌC VỀ SỰ TÍCH LŨY
 2026-11-27|kien-thuc/tieu-chuan|kien-thuc-nen-tang-vat-lieu-thep-ket-cau|Đọc mác thép như đọc hợp đồng: nền tảng vật liệu mà QC kết cấu thép phải nắm
