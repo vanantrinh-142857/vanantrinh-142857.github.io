@@ -182,18 +182,14 @@
     if (/^https:/.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a;
   }
   function promo() {
-    var c = el('div', 'dlpromo');
-    c.appendChild(el('div', 'dlp-kick', 'TẢI PHẦN MỀM', 'FREE DOWNLOAD'));
-    var h = el('div', 'dlp-head'), img = document.createElement('img');
-    img.src = 'images/easypdf-logo.webp'; img.alt = 'EasyPDF'; img.width = 52; img.height = 52; img.loading = 'lazy';
-    var t = el('div'), nm = el('div', 'dlp-name', 'Easy'); nm.appendChild(el('span', 'pdf-red', 'PDF'));
-    t.appendChild(nm); t.appendChild(el('div', 'dlp-sub', 'Đọc & chỉnh sửa PDF và xem  CAD: DWG,DXF, 3D IFC', 'Read & edit PDF & view CAD: DWG,DXF, 3D IFC'));
-    h.appendChild(img); h.appendChild(t); c.appendChild(h);
-    c.appendChild(el('p', 'dlp-desc', 'Xem, chú thích, tách, ghép, OCR và mở Word / Excel / PowerPoint. Mở file cad đuôi DWG, DXF, 3D IFC Miễn phí.',
-      'View, annotate, split, merge, OCR and open Word / Excel / PowerPoint./ View DWG, DXF, 3D IFC Free.'));
-    c.appendChild(link('dl-btn', PLAY, '📱  Tải cho Android', '📱  Download for Android'));
+    var c = el('div', 'dlpromo dlp-img');
+    var box = el('div', 'dlp-art'), main = link('dlp-art-main', 'easypdf.html'), img = document.createElement('img');
+    img.src = 'images/easypdf-banner.webp'; img.alt = 'EasyPDF – Docs, CAD & 3D Viewer'; img.width = 600; img.height = 1200; img.loading = 'lazy';
+    main.appendChild(img); box.appendChild(main);
+    var an = link('dlp-hot dlp-hot-an', PLAY); an.setAttribute('aria-label', 'Tải EasyPDF cho Android'); box.appendChild(an);
+    var mo = link('dlp-hot dlp-hot-more', 'easypdf.html'); mo.setAttribute('aria-label', 'Xem chi tiết EasyPDF'); box.appendChild(mo);
+    c.appendChild(box);
     c.appendChild(link('dl-btn dl-win', WIN, '💻  Tải cho máy tính (Windows)', '💻  Download for computer (Windows)'));
-    c.appendChild(link('dlp-more', 'easypdf.html', 'Xem chi tiết →', 'Details →'));
     return c;
   }
   function mount() {

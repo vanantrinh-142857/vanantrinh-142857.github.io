@@ -126,6 +126,16 @@
 .dlpromo a.dl-btn{margin-top:8px;padding:12px 14px;text-decoration:none;color:#fff}
 .dlpromo a.dl-win{color:#5145ae}
 .dlpromo a.dlp-more{display:block;text-align:center;margin-top:12px;font-size:12px;font-weight:700;color:#6253d4;text-decoration:none}
+.dlpromo.dlp-img{padding:0;border:0;background:none}
+.dlpromo .dlp-art{position:relative;border-radius:16px;overflow:hidden;border:1px solid #e6e8f2}
+.dlpromo .dlp-art img{width:100%;height:auto;display:block;margin:0}
+.dlpromo a.dlp-art-main{display:block}
+.dlpromo a.dlp-hot{position:absolute;display:block;border-radius:999px}
+.dlpromo a.dlp-hot-an{left:3.5%;right:3.5%;top:78.6%;height:6.6%}
+.dlpromo a.dlp-hot-more{left:26%;right:26%;top:86.2%;height:3.6%}
+.dlpromo.dlp-img a.dl-btn{margin-top:10px}
+.sidebar-card.lx-banner{padding:0;overflow:hidden;border-radius:16px;border:1px solid #e6e8f2}
+.sidebar-card.lx-banner img{width:100%;height:auto;display:block;margin:0}
 /* phân trang (15 bài / trang) */
 .nx-pager{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0 6px}
 .nx-pager button{min-width:36px;height:36px;padding:0 12px;border:1px solid #e8ebf3;background:#fff;border-radius:10px;font:600 13px/1 inherit;color:#3b445c;cursor:pointer}
