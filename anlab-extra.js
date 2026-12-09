@@ -184,7 +184,7 @@
   function promo() {
     var c = el('div', 'dlpromo dlp-img');
     var box = el('div', 'dlp-art'), main = link('dlp-art-main', 'easypdf.html'), img = document.createElement('img');
-    img.src = 'images/easypdf-banner.webp'; img.alt = 'EasyPDF – Docs, CAD & 3D Viewer'; img.width = 600; img.height = 1200; img.loading = 'lazy';
+    img.src = 'images/easypdf-banner.webp'; img.alt = 'EasyPDF – Docs, CAD & 3D Viewer'; img.setAttribute('data-en-src', 'images/easypdf-banner-en.webp'); img.width = 600; img.height = 1200; img.loading = 'lazy';
     main.appendChild(img); box.appendChild(main);
     var an = link('dlp-hot dlp-hot-an', PLAY); an.setAttribute('aria-label', 'Tải EasyPDF cho Android'); box.appendChild(an);
     var mo = link('dlp-hot dlp-hot-more', 'easypdf.html'); mo.setAttribute('aria-label', 'Xem chi tiết EasyPDF'); box.appendChild(mo);
