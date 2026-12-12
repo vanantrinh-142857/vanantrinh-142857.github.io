@@ -1,4 +1,4 @@
-ANLAB-BRIEF | cập nhật 2026-12-11 | tự sinh mỗi lần push; bản mới nhất: https://anlabstudio.org/ai-brief.txt
+ANLAB-BRIEF | cập nhật 2026-12-12 | tự sinh mỗi lần push; bản mới nhất: https://anlabstudio.org/ai-brief.txt
 SITE: anlabstudio.org (AnLAB, song ngữ VI/EN). URL bài: https://anlabstudio.org/<id>.html
 NHIỆM VỤ: người dùng đưa 1 bài viết + file này -> bạn tạo DUY NHẤT file `bai-moi/<id>.html`. id = <mục>-<slug không dấu, chữ thường, gạch ngang>, tiền tố là id mục bài (blog | kien-thuc | huong-dan), vd kien-thuc-bu-long-du-ung-luc. Không tạo file nào khác: workflow GitHub tự tạo trang HTML, cập nhật content.js, trang mục, sitemap và chính file này.
 MẪU (đúng từng ký tự):
@@ -14,6 +14,7 @@ SAU KHI TẠO: dặn người dùng chép file + ảnh vào thư mục bai-moi/ 
 MỤC bài: blog(suy-ngam,quan-ly-san-xuat,lich-su-van-hoa) | kien-thuc(qc,tho-rap,tho-han,ndt,tieu-chuan) | huong-dan(easypdf)
 MỤC app: cong-cu,hoc-tap,tro-choi,mo-phong
 DANH SÁCH (ngày|mục/con|id|tiêu đề VI), mới nhất trên:
+2026-12-12|blog/quan-ly-san-xuat|blog-thuong-uong-doi-cay-lap-tin|Bài 01: Dời cây lập tín – Niềm tin, nền móng của mọi cuộc cải cách
 2026-12-11|blog/quan-ly-san-xuat|blog-bien-phap-thuong-uong-suc-manh-cua-he-thong|Biến pháp của Thương Ưởng: Sức mạnh của hệ thống
 2026-12-08|kien-thuc/qc|kien-thuc-giam-sat-san-xuat-thien-thoi-dia-loi-nhan-hoa|Giám sát sản xuất kết cấu thép – Hiểu địa hình, nắm nguồn lực, làm chủ tiến độ
 2026-12-08|blog/suy-ngam|blog-su-bat-cong-cua-phat-trien|Sự bất công của phát triển
